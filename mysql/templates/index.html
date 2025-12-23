@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>学生课程与学分管理系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎓 学生课程与学分管理系统</h1>
+
+    <!-- 学生信息录入（含已修选修课） -->
+    <div class="card">
+        <h2>学生信息录入</h2>
+
+        <input id="student_no" placeholder="学号">
+        <input id="student_name" placeholder="姓名">
+        <input id="major_id" placeholder="专业ID">
+        <input id="current_semester" placeholder="当前学期">
+
+        <hr>
+
+        <h4>已修选修课（可填写多门，用英文逗号分隔）</h4>
+        <input id="elective_courses"
+               placeholder="如：数据库系统原理, JAVA 程序设计">
+
+        <button onclick="addStudent()">保存学生信息</button>
+        <p id="student_msg"></p>
+    </div>
+
+    <!-- 当前学期课程 -->
+    <div class="card">
+        <h2>📚 查询某学期课程</h2>
+        <input id="semester_id" placeholder="学期号">
+        <button onclick="loadSemesterCourses()">查询课程</button>
+        <table id="semester_table"></table>
+    </div>
+
+    <!-- 专业培养方案 -->
+    <div class="card">
+        <h2>🏫 专业需修课程</h2>
+        <input id="major_query_id" placeholder="专业ID">
+        <button onclick="loadMajorCourses()">查看专业课程</button>
+        <table id="major_table"></table>
+    </div>
+
+    <!-- 必修完成情况 -->
+    <div class="card">
+        <h2>✅ 未完成必修课</h2>
+        <input id="student_required_name" placeholder="学生姓名">
+        <button onclick="loadRequiredCourses()">查询必修</button>
+        <table id="required_table"></table>
+    </div>
+
+    <!-- 选修学分统计与推荐 -->
+    <div class="card">
+        <h2>🎯 选修学分统计与推荐</h2>
+
+        <input id="elective_student_name" placeholder="学生姓名">
+        <input id="elective_category_name" placeholder="选修课类别（如：学科基础课）">
+
+        <button onclick="loadElectiveStat()">分析选修情况</button>
+
+        <div id="elective_result"></div>
+    </div>
+
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
